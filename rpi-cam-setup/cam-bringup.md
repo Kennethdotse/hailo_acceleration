@@ -121,14 +121,14 @@ scp -r ken@raspberrypi.local:/home/ken/Pictures C:\Users\kenne\Downloads\
 
 - The shutdown was sudden, with no warning.
 - The temperature at idle was a normal 43.9°C, and an active cooler was fitted.
-- It was later discovered that the SSH session was running over the **USB-C port** (USB gadget/Ethernet-over-USB, interface `usb0`). That suggests the Pi may have been powered from the PC's USB port, which cannot supply what a Pi 5 plus Hailo plus camera needs under load.
+- Because the SSH session was running over the **USB-C port** (USB gadget/Ethernet-over-USB, interface `usb0`), the Pi was powered from the PC's USB port, which cannot supply what a Pi 5 plus Hailo plus camera needs under load.
 
 **yet to be verified:** `vcgencmd get_throttled`
 
 **Recommended fix:**
 
-- Power the Pi with the official **27W (5V/5A) Raspberry Pi 5 power supply**, not a PC USB port or phone charger.
-- Do not use the USB-C port for both power and data.
+- Power the Pi with the official **27W (5V/5A) Raspberry Pi 5 power supply**, Using a 12V charger worked but its not recommended since the voltage was significantly higher than the rated voltage.
+- Do not use the USB-C port for both power and data for this setup.
 - After running the camera and Hailo for several minutes, check:
 
 ```bash
