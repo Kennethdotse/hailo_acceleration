@@ -117,7 +117,7 @@ scp -r ken@raspberrypi.local:/home/ken/Pictures C:\Users\kenne\Downloads\
 
 **What happened:** The Pi shut down abruptly while running the camera stream and Hailo inference together.
 
-**Likely cause (not yet confirmed):** Insufficient power. A Pi 5 with a Hailo module and camera under inference load draws much more than an idle Pi. Evidence pointing to power rather than heat:
+**Likely cause:** Insufficient power. A Pi 5 with a Hailo module and camera under inference load draws much more than an idle Pi. Evidence pointing to power rather than heat:
 
 - The shutdown was sudden, with no warning.
 - The temperature at idle was a normal 43.9°C, and an active cooler was fitted.
@@ -128,7 +128,7 @@ scp -r ken@raspberrypi.local:/home/ken/Pictures C:\Users\kenne\Downloads\
 **Recommended fix:**
 
 - Power the Pi with the official **27W (5V/5A) Raspberry Pi 5 power supply**, Using a 12V charger worked but its not recommended since the voltage was significantly higher than the rated voltage.
-- Do not use the USB-C port for both power and data for this setup.
+- Do not use the USB-C port for both power and data in this setup.
 - After running the camera and Hailo for several minutes, check:
 
 ```bash
