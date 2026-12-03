@@ -8,7 +8,7 @@ Run object detection on the Pi camera feed using the Hailo accelerator, and watc
 
 
 ## Setup steps
-![RPI Camera on the Pi 5](../images/image1.jpeg)
+![RPI Camera on the Pi 5](../images/image1.jpg)
 
 ### 1. Camera
 
@@ -19,6 +19,15 @@ ssh ken@raspberrypi.local
 and enter your password and test the camera:
 ```bash
 rpicam-hello --list-cameras
+```
+```cpp
+Available cameras
+-----------------
+0 : ov5647 [2592x1944 10-bit GBRG] (/base/axi/pcie@1000120000/rp1/i2c@88000/ov5647@36)
+    Modes: 'SGBRG10_CSI2P' : 640x480 [62.50 fps - (16, 0)/2560x1920 crop]
+                             1296x972 [46.34 fps - (0, 0)/2592x1944 crop]
+                             1920x1080 [32.81 fps - (348, 434)/1928x1080 crop]
+                             2592x1944 [15.63 fps - (0, 0)/2592x1944 crop]
 ```
 
 ### 2. Hailo
