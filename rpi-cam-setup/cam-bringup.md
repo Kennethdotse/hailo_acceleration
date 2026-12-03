@@ -28,7 +28,7 @@ sudo apt install hailo-all
 sudo reboot
 hailortcli fw-control identify
 ```
-full details on the hailo-setup can be found at ![Hailo-8 board](../platform-bringup/ARCHITECTURE.md)
+full details on the hailo-setup can be found at [Hailo-8 board](../platform-bringup/ARCHITECTURE.md)
 ### 3. Detection
 The hailo model-zoo comes with a built-in post-processing with the Hailo YOLOv8 model:
 
@@ -88,7 +88,7 @@ hostname -I
 - The temperature at idle was a normal 43.9°C, and an active cooler was fitted.
 - It was later discovered that the SSH session was running over the **USB-C port** (USB gadget/Ethernet-over-USB, interface `usb0`). That suggests the Pi may have been powered from the PC's USB port, which cannot supply what a Pi 5 plus Hailo plus camera needs under load.
 
-**Not yet verified:** `vcgencmd get_throttled` was never run after a load session, so under-voltage has not been confirmed.
+**yet to be verified:** `vcgencmd get_throttled`
 
 **Recommended fix:**
 
@@ -117,9 +117,9 @@ dmesg | grep -i -E "voltage|undervolt|thermal"
 
 - `cat /sys/class/thermal/cooling_device0/cur_state` and `fan1_input` both returned `0`. That is normal when the chip is below about 50°C, since the fan stays off.
 - The fan was not confirmed working under load. The stress test (`stress-ng --cpu 4 --timeout 120s`) was started but the result was not recorded.
-- There was also uncertainty about where the fan cable was plugged in. The official fan connects to the 4-pin **FAN** header next to the USB-C power port. A cable plugged in elsewhere will not be speed-controlled or reported.
 
-**Status:** Unresolved. Re-run the stress test while watching temperature and fan RPM.
+
+**Status:** Unresolved. Re-running the stress test
 
 ### 4. `hostname -I` returned nothing; no IP address
 
