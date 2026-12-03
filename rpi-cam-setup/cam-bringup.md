@@ -81,7 +81,32 @@ You can find the IP address of the pi by running:
 hostname -I
 ```
 
-## Problems encountered
+## Sample streamimg outputs
+These outputs where detected on live stream.
+![Human hand and Bottle](../images/outputs/20261203_093555_grim.png)
+find other outputs here: [detection samples](../images/outputs/) 
+
+**Accidentally Learnt About SCP (Secure Copy Protocol) to transfer the files from the pi to my pc.**
+SCP (Secure Copy Protocol) is a command-line tool used to securely transfer files and directories between computers over an SSH connection.
+
+It works by establishing an SSH connection between the source and destination computers, allowing files to be transferred securely over the network.
+
+I copied the `Pictures` folder from my Raspberry Pi to my Windows laptop using:
+
+```powershell
+scp -r ken@raspberrypi.local:/home/ken/Pictures C:\Users\kenne\Downloads\
+```
+
+**Breaking down the command:**
+- `scp`: Initiates a secure file transfer.
+- `-r`: Copies directories recursively, including their contents.
+- `ken@raspberrypi.local`: Specifies the username and hostname of the remote computer.
+- `/home/ken/Pictures`: Specifies the source directory on the Raspberry Pi.
+- `C:\Users\kenne\Downloads\`: Specifies the destination directory on my laptop.
+
+**Key takeaway:** SCP makes it possible to transfer files between computers over a network without needing a USB drive or physically accessing the remote computer.
+
+## Problems encountered in this work
 
 ### 1. Terminal flooded with FPS output over SSH
 
