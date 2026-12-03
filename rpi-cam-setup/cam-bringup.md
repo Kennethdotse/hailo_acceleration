@@ -8,6 +8,7 @@ Run object detection on the Pi camera feed using the Hailo accelerator, and watc
 
 
 ## Setup steps
+![RPI Camera on the Pi 5](../images/image1.jpeg)
 
 ### 1. Camera
 
